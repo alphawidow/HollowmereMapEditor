@@ -1,0 +1,212 @@
+/* The wiki's look, on its own page and inside the game's wiki window (.inwin). Everything sits under .hmw. */
+.hmw{color-scheme:dark;
+  --bg:#2b2119;--bg2:#221a13;--iron:#6a6a6c;--iron2:#48484a;--ironl:#97979a;
+  --lea:#4c3c2e;--lea2:#56443a;--lea3:#3f3226;--card:#5a4836;
+  --txt:#f7ecd6;--dim:#dccbaa;--gold:#f4c76c;--gold2:#ffdd8f;--up:#a6e488;--rare:#ff9e86;--blue:#bcd4ff}
+.hmw,.hmw *{box-sizing:border-box;min-width:0}
+.hmw{margin:0;background:radial-gradient(ellipse at 50% -20%,#5b3d2a 0,transparent 60%),linear-gradient(#30241b,var(--bg2) 70%);background-attachment:fixed;color:var(--txt);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh;text-align:left}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:'Alegreya SC',Georgia,serif;font-weight:700;color:var(--gold);margin:0;line-height:1.1}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:26px;margin:26px 0 10px}
+h3{font-size:20px;margin:18px 0 8px}
+p{margin:0 0 10px}
+small,.dim{color:var(--dim)}
+.scroll{overflow-x:auto}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(#3b3b3d,#2a2a2b);border-bottom:3px solid var(--iron2);box-shadow:0 2px 0 #00000055}
+.bar{max-width:1240px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.logo{font:700 24px 'Alegreya SC',serif;color:var(--gold);letter-spacing:.02em;white-space:nowrap}
+.logo small{font:500 15px 'Alegreya Sans';color:var(--dim);margin-left:6px}
+.sbox{position:relative;flex:1 1 280px;max-width:520px}
+#q{width:100%;font-family:inherit;height:46px;border-radius:8px;border:2px solid var(--iron);background:var(--lea3);color:var(--txt);font-size:18px;padding:0 14px 0 42px}
+#q::placeholder{color:#c4b291}
+.sbox svg{position:absolute;left:12px;top:12px;width:22px;height:22px;fill:var(--gold)}
+#res{position:absolute;left:0;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--lea);border:2px solid var(--iron);border-radius:8px;box-shadow:0 10px 30px #000a;max-height:70vh;overflow:auto;display:none}
+#res.on{display:block}
+#res a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;color:var(--txt)}
+#res a:hover,#res a.sel{background:var(--card);text-decoration:none}
+#res .k{margin-left:auto;font-size:14px;color:var(--dim)}
+nav{background:#1f1813;border-bottom:1px solid #f4c76c33}
+nav div{max-width:1240px;margin:auto;padding:0 10px;display:flex;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;color:var(--dim);font-weight:700;border-bottom:3px solid transparent}
+nav a:hover{color:var(--gold2);text-decoration:none}
+nav a.on{color:var(--gold);border-color:var(--gold)}
+
+main{max-width:1240px;margin:auto;padding:22px 16px 40px}
+.panel{background:linear-gradient(var(--lea2),var(--lea));border:3px solid var(--iron2);outline:1px solid #00000066;box-shadow:inset 0 0 0 1px #ffffff14,0 6px 18px #0006;border-radius:10px;padding:18px 20px}
+.crumbs{font-size:15px;color:var(--dim);margin-bottom:10px}
+.crumbs a{color:var(--dim);text-decoration:underline}
+
+/* icons */
+.ic{display:inline-block;width:var(--s);height:var(--s);background:url(items.png) no-repeat;flex:none;vertical-align:middle;image-rendering:auto}
+.ph{display:inline-grid;place-items:center;border-radius:8px;background:radial-gradient(#7a6248,#3e3126);border:1px solid #f4c76c55;color:var(--gold);font:700 calc(var(--s)*.45) 'Alegreya SC',serif}
+.por{background-image:url(portraits.png);border-radius:6px}
+.big{filter:drop-shadow(0 0 1px #000) drop-shadow(0 2px 4px #0008)}
+.il{display:inline-flex;align-items:center;gap:8px}
+.il span{text-decoration:inherit}
+
+/* article */
+.art{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.head .frame{background:radial-gradient(#6d5743,#3e3126);border:3px solid var(--iron);border-radius:12px;padding:6px;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:14px;font-weight:700;padding:2px 9px;border-radius:20px;background:#2b2118;border:1px solid #f4c76c44;color:var(--dim)}
+.tag.u{background:var(--gold);color:#22170c;border-color:var(--gold)}
+.tag.c{background:#5b2a6e;color:#f6dcff;border-color:#e3a6ff66}.tag.n{background:#244a2a;color:#d8ffd0;border-color:#a6e48866}
+.tag.b{background:#7a2e22;color:#ffe3d6;border-color:#ff9e8666}
+.exam{font-style:italic;font-size:19px;color:var(--gold2);margin:2px 0 8px}.exam b{font-style:normal;color:var(--dim);font-size:15px;margin-right:6px}
+.lead{font-size:19px;color:var(--txt);margin:4px 0 14px}
+.box{background:var(--lea3);border:3px solid var(--iron);border-radius:10px;overflow:hidden;position:sticky;top:130px}
+.box .top{text-align:center;padding:14px;background:radial-gradient(#6b5541,#3f3226)}
+.box .top b{display:block;font:700 22px 'Alegreya SC',serif;color:var(--gold);margin-top:6px}
+.box dl{margin:0;display:grid;grid-template-columns:auto minmax(min-content,1fr)}
+.box dt{white-space:nowrap}.box dt,.box dd{margin:0;padding:6px 12px;border-top:1px solid #ffffff12}
+.box dt{color:var(--dim);font-size:15px}
+.box dd{text-align:right;font-weight:700}
+.box .sec{grid-column:1/-1;background:#2a2017;color:var(--gold);font:700 15px 'Alegreya SC',serif;padding:5px 12px}
+.price{color:var(--gold2)}
+.cst{grid-column:1/-1;contain:inline-size;padding:6px 10px 10px}
+.cst table{font-size:15px}.cst th,.cst td{padding:4px 6px;text-align:right}.cst th:first-child,.cst td:first-child{text-align:left}
+.cst .z{color:#9c8b70;font-weight:400}.cst .neg{color:var(--rare)}
+.calc{display:inline-block;margin:6px 0 4px;padding:7px 14px;border-radius:8px;background:linear-gradient(#f3d28c,#cb9c48);color:#2a1c0a;font-weight:800}
+.calc:hover{text-decoration:none;filter:brightness(1.08)}
+.el{font-weight:700}.el-ember{color:#ffa36b}.el-frost{color:#9fd8ff}.el-spark{color:#f7e06a}
+.note{background:#2a2017;border-left:4px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;color:var(--dim)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;color:var(--gold);font-weight:700;padding:7px 10px;background:#2a2017;border-bottom:2px solid var(--iron2);white-space:nowrap}
+th button{all:unset;cursor:pointer}
+th button:hover{color:var(--gold2)}
+td{padding:6px 10px;border-bottom:1px solid #ffffff10;vertical-align:middle}
+tbody tr:nth-child(even){background:#ffffff07}
+tbody tr:hover{background:#ffffff10}
+td.n,th.n{text-align:right;white-space:nowrap}
+.rar{font-weight:800;white-space:nowrap}
+.r0{color:var(--up)}.r1{color:#e8f0a0}.r2{color:var(--gold2)}.r3{color:var(--rare)}.r4{color:#ff7fd0}
+.urow{background:#f4c76c18!important}
+.recipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.recipe .x{color:var(--dim);font-weight:700}
+.arrow{color:var(--gold);font-weight:800;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a,.chips span{background:#2a2017;border:1px solid #f4c76c33;border-radius:20px;padding:2px 10px;font-size:15px}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:22px}
+.hero p{font-size:19px;color:var(--dim)}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+.stats b{display:block;font:700 34px 'Alegreya SC',serif;color:var(--gold)}
+.bosswall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bosswall a{display:block;text-align:center;background:var(--lea3);border:3px solid var(--iron2);border-radius:10px;padding:8px 4px;color:var(--txt);font-size:15px;line-height:1.2}
+.bosswall a:hover{border-color:var(--gold);text-decoration:none}
+.bosswall small{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:8px;background:linear-gradient(var(--lea2),var(--lea));border:3px solid var(--iron2);border-radius:10px;padding:12px;color:var(--txt)}
+.tile:hover{border-color:var(--gold);text-decoration:none}
+.tile b{font:700 20px 'Alegreya SC',serif;color:var(--gold)}
+.tile .row{display:flex;gap:4px}
+.tile small{margin-top:auto}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.filters a{padding:4px 12px;border-radius:20px;background:#2a2017;border:1px solid #f4c76c33;font-weight:700;font-size:15px}
+.filters a.on{background:var(--gold);color:#22170c}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 30px;color:var(--dim);font-size:14px}
+
+@container view (max-width:900px){.art,.hero,.grid2{grid-template-columns:minmax(0,1fr)}.box{position:static}}
+@media(max-width:900px){.hmw:not(.inwin) .art .box{order:-1}}
+@container view (max-width:600px){table{font-size:14px}td,th{padding:5px 6px}.bosswall{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px 12px}}
+@media(max-width:600px){.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.view{container:view/inline-size}
+
+/* live price, chart and trades per hour on item pages */
+.mk{background:var(--lea3);border:2px solid var(--iron2);border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.mk p{margin:0}
+.mknums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 16px}
+.mknums b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.mknums div:first-child b{color:#ffe680}
+.mknums span{display:block;font-size:15px;line-height:1.25;color:var(--dim)}
+.mknums em{font-style:normal;font-weight:800}.up{color:var(--up)}.down{color:var(--rare)}
+.mk h3{margin:0;font-size:18px}.mk h3 small{font:500 15px 'Alegreya Sans',sans-serif}
+.mkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px}
+.seg{display:flex;gap:3px}
+.seg button{min-height:30px;min-width:44px;padding:0 9px;border-radius:5px;border:1px solid var(--iron);background:#2a2017;color:var(--txt);font:700 15px 'Alegreya Sans',sans-serif;cursor:pointer}
+.seg button:hover{border-color:var(--gold)}
+.seg button[aria-pressed=true]{background:var(--gold);color:#22170c;border-color:var(--gold)}
+.ch{position:relative;min-height:48px}#chp{min-height:128px}
+.ch svg{display:block}
+.ch text{font:500 14px 'Alegreya Sans',sans-serif;fill:var(--dim)}
+.ch .g{stroke:#dccbaa44;stroke-width:1}
+.ch .l{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ch .v{fill:#c39a52}.ch .v.on{fill:var(--gold2)}
+.ch .x{stroke:var(--txt);opacity:.7}.ch circle{fill:var(--gold);stroke:var(--lea3);stroke-width:2}
+.tip{position:absolute;top:-20px;transform:translateX(-50%);padding:2px 8px;background:#221a13;border:1px solid var(--iron);border-radius:4px;font-size:15px;white-space:nowrap;pointer-events:none;z-index:2}
+.tip b{color:#ffe680}
+.mk .mkfoot{font-size:15px;color:var(--dim);margin-top:4px}
+@container view (max-width:480px){.mknums{grid-template-columns:minmax(0,1fr)}}
+
+/* inside the game: a fixed box with the search row on top and one part that scrolls */
+.hmw.inwin{height:100%;min-height:0;display:flex;flex-direction:column;font-size:16px;line-height:1.4;background:none}
+.inwin header{position:relative;flex:none;border-bottom-width:2px}
+.inwin .bar{padding:6px 8px;gap:8px;flex-wrap:nowrap}
+.inwin .sbox{max-width:none}
+.inwin #q{height:34px;font-size:16px;border-width:1px;padding-left:36px}
+.inwin .sbox svg{left:9px;top:7px;width:20px;height:20px}
+.inwin #res{top:38px;max-height:270px}
+.inwin #res a{padding:3px 6px}
+.back{flex:none;height:34px;padding:0 14px;border-radius:5px;border:1px solid var(--iron);background:linear-gradient(#f3d28c,#cb9c48);color:#2a1c0a;font:800 16px 'Alegreya Sans',sans-serif;cursor:pointer}
+.back:disabled{background:#4a3a2b;color:#b9a582;cursor:default}
+.src{flex:none;text-align:right;font-size:14.5px;line-height:1.15;color:var(--dim)}.src b{display:block;color:var(--up)}
+.inwin .view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--iron) transparent}
+.inwin nav div{padding:0 4px}.inwin nav a{padding:5px 8px;font-size:15.5px;border-bottom-width:2px}
+.inwin main{padding:10px}
+.inwin .panel{padding:10px 12px;border-width:0;outline:0;box-shadow:none;background:none}
+.inwin h1{font-size:27px}.inwin h2{font-size:21px;margin:16px 0 6px}.inwin h3{font-size:18px;margin:12px 0 5px}.inwin .mk h3{margin:0;font-size:17px}
+.inwin .crumbs{display:none}
+.inwin .head{gap:10px;margin-bottom:4px}.inwin .head .frame{padding:0;border-width:2px;border-radius:8px}
+.inwin .tags{margin-top:4px}
+.inwin .exam{font-size:17px;margin:0 0 4px}.inwin .lead{font-size:16.5px;margin:0 0 10px}
+.inwin .art{grid-template-columns:minmax(0,1fr) 226px;gap:10px}
+.inwin .art .panel{padding:0 2px}
+.inwin .box{position:static;border-width:2px}
+.inwin .box .top{display:none}
+.inwin .box dt,.inwin .box dd{padding:3px 8px}
+.inwin .cst{padding:2px 4px 4px}.inwin .cst table{font-size:14.5px}.inwin .cst th,.inwin .cst td{padding:2px 3px}.inwin .cst th{font-weight:500}
+.inwin table{font-size:15.5px}.inwin th,.inwin td{padding:4px 6px}
+.inwin .mk{padding:8px 10px;margin-bottom:10px}
+.inwin .mknums b{font-size:22px}.inwin .mknums span{font-size:14.5px}
+.inwin .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.inwin .tile{padding:8px;gap:4px;border-width:2px}.inwin .tile b{font-size:17px}
+.inwin .hero{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}.inwin .hero p{font-size:16.5px}.inwin .hero h1{display:none}
+.inwin .stats{margin-top:6px}.inwin .stats b{font-size:25px}
+.inwin .tight{font-size:14.5px}.inwin .tight th,.inwin .tight td{padding:3px 4px}
+.mapb{min-height:28px;padding:0 9px;border-radius:5px;border:1px solid var(--iron);background:#2a2017;color:var(--txt);font:700 14px 'Alegreya Sans',sans-serif;cursor:pointer}
+.mapb:hover{border-color:var(--gold)}
+
+/* XP calculator */
+.xform{display:flex;flex-wrap:wrap;gap:8px 12px;margin:4px 0 10px}
+.xform div{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 8px;padding:5px 12px 10px;border:2px solid var(--iron2);border-radius:8px;background:var(--lea3)}
+.xform b{flex:1 0 100%;contain:inline-size;font:700 17px 'Alegreya SC',Georgia,serif;color:var(--gold)}
+.xform label{font-size:15px;color:var(--dim)}
+.xform input{display:block;width:110px;height:36px;padding:0 8px;border:1px solid var(--iron);border-radius:5px;background:#2a2017;color:var(--txt);font:700 18px 'Alegreya Sans',sans-serif}
+.xform input[data-x=cl],.xform input[data-x=gl]{width:58px}.xform input[data-x=h]{width:84px}
+.xform input::placeholder{color:#c4b291;font-weight:500}
+.xform .mapb{height:36px}
+.xq{flex-wrap:wrap;margin-bottom:10px}
+.xsum{margin:4px 0 8px;font-size:18px}.xsum b{font-size:28px;font-weight:800;color:#ffe680;font-variant-numeric:tabular-nums}.xsum small{display:block;font-size:15px}
+.xbar{margin-bottom:8px}
+.xt{font-variant-numeric:tabular-nums}
+.xt .xw{cursor:pointer}.xt .xw.on{background:#f4c76c18}
+.xt small{font-size:14.5px}.xt .z{color:var(--dim)}
+.xm{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:none;color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+.xm small{display:block;line-height:1.25}.xm b{color:var(--gold2);font-weight:700}.xm .tag{font-size:13px;padding:0 7px;white-space:nowrap}
+.xt .xh th{background:#2a2017;color:var(--dim);font-weight:500;white-space:normal}
+.xt .xd td{padding:4px 10px 10px;background:#0000002e}
+.xd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:4px 0}.xd dt{color:var(--dim)}.xd dd{margin:0}.xd p{margin:4px 0 0}.xd .il span{white-space:nowrap}
+.xpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 18px;align-items:start}
+.xpt td{padding-top:3px;padding-bottom:3px}
+@container view (max-width:480px){.xt td,.xt th{padding:5px 4px}.xm{gap:6px}.xm .ic{display:none}.xd dl{grid-template-columns:minmax(0,1fr);gap:0}.xd dd{margin-bottom:6px}}

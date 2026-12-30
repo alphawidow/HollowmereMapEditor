@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="slice/game/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollowmere</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/icon.png" sizes="256x256">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../../ui/ui.css">
+<link rel="stylesheet" href="../../ui/skill-guide.css">
+<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./economy-view.css">
+</head>
+<body>
+<div id="loading"><div>Hollowmere</div><div class="bar"><i id="loadbar"></i></div><p id="loadtext">Loading…</p></div>
+<div id="game"></div>
+<div id="hover">&nbsp;</div>
+
+<div id="ui" data-theme="oak" class="fam-iron">
+  <div id="mapbox">
+    <div id="fpsbox" aria-hidden="true" hidden></div>
+    <div id="miniframe"><canvas id="mini" width="300" height="300" aria-label="Minimap"></canvas><button id="compass" class="round" title="Face north" aria-label="Face north">N</button><button id="worldbtn" class="round" title="World map (M)" aria-label="World map"></button></div>
+    <div id="status">
+      <button class="stat hp" title="Health. Click to eat the first food in your pack." data-u-stat="hp"><i class="sic"></i><b>10</b><span class="fill"><i></i></span><em>Health</em></button>
+      <button class="stat run" title="Run energy. Click to switch running on or off." data-u-stat="run" aria-pressed="true"><i class="sic"></i><b>100</b><span class="fill"><i></i></span><em>Run</em></button>
+      <button class="stat xp" title="XP tracker. Click to show or hide the XP orb." data-u-stat="xp" aria-pressed="true"><i class="sic"></i><b>0</b><span class="fill"><i></i></span><em>XP</em></button>
+    </div>
+  </div>
+
+  <aside id="panel" class="frame" aria-label="Character panel">
+    <div id="tabs" role="tablist"></div>
+    <div id="pagewrap"><h2 id="pagetitle"></h2><div id="page"></div></div>
+    <div id="tabs2" role="tablist"></div>
+  </aside>
+
+  <section id="chat" class="frame" aria-label="Messages">
+    <div class="ctabs" role="tablist">
+      <button data-u-chat="all" aria-selected="true">All</button><button data-u-chat="game" aria-selected="false">Game</button><button data-u-chat="skill" aria-selected="false">Skills</button><button data-u-chat="loot" aria-selected="false">Loot</button>
+    </div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <div id="orbs" aria-hidden="true"></div>
+  <div id="windows"></div>
+  <div id="tip" role="tooltip"></div>
+  <div id="menu" role="menu"></div>
+</div>
+
+<script src="../../exchange/data.js"></script>
+<script src="../../exchange/sim.js"></script>
+<script type="importmap">{"imports":{"three":"../../editor/three.module.min.js"}}</script>
+<script type="module">
+// Offline version only (offline/template/shell.html).
+// 1. One Hollowmere at a time: two open windows would save over each other. A second one waits until the first is closed.
+// 2. The server runs hidden, so the page tells it "still playing" now and then, and "closed" at the end. Then it stops by itself.
+const MINE = '16-mods'; let bar = null, missed = 0;
+const say = (text) => { if (!text) { if (bar) bar.remove(); bar = null; return; } if (!bar) { bar = document.createElement('div'); bar.id = 'offbar'; bar.setAttribute('role', 'alert'); bar.style.cssText = 'position:fixed;z-index:99999;top:0;left:0;right:0;padding:10px 16px;text-align:center;font:700 16px "Alegreya Sans",sans-serif;color:#2a1c0c;background:#e2bd62;border-bottom:2px solid #8a6a2a'; document.body.append(bar); } bar.textContent = text; };
+async function ping() {
+  let now; try { const r = await fetch('/_alive', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); now = (await r.json()).version; } catch (e) { if (++missed > 1) say('The game\'s helper has stopped. Your progress is saved. Double-click "Start Hollowmere" again and you can go on here.'); return; }
+  missed = 0; say(''); if (now !== MINE) location.replace('/moved.html'); // another version has taken over: save, leave, let its window play
+}
+function play() {
+  ping(); setInterval(ping, 10000); addEventListener('pagehide', () => navigator.sendBeacon('/_bye', 'bye')); addEventListener('pageshow', (e) => { if (e.persisted) ping(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); }); return import('./js/main.js');
+}
+let waited = 0;
+const take = () => navigator.locks.request('hollowmere-playing', { ifAvailable: true }, async (lock) => {
+  if (!lock) { if (++waited === 12) document.getElementById('loadtext').textContent = 'Hollowmere is already open in another window or tab. Close that one to play here, or close this one.'; setTimeout(take, waited < 12 ? 250 : 1000); return; }
+  if (waited > 11) { document.getElementById('loadtext').textContent = 'Loading…'; await new Promise((r) => setTimeout(r, 500)); } // let the other one's last save arrive
+  play(); return new Promise(() => {});
+});
+if (navigator.locks) take(); else play();
+</script>
+</body>
+</html>

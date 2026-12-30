@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollowmere Wiki</title>
+<meta name="claude:search" content="A game wiki for Hollowmere, a small medieval fantasy RPG. Search or browse a page for every item, monster, shop and skill, with icons, stats, recipes, drop tables with rarity, shop stock and starting prices. Dark oak, iron and gold styling like a fantasy game encyclopedia.">
+<!-- Everything this page needs sits beside it, so it also opens straight from a folder with no internet. -->
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./wiki.css">
+<style>html{scroll-padding-top:120px;background:#221a13}body{margin:0}#load{padding:60px 16px;text-align:center;font:700 22px 'Alegreya SC',Georgia,serif;color:#f4c76c}</style>
+</head>
+<body>
+<div id="wiki"><div id="load">Opening the wiki…</div></div>
+<script src="./data.js"></script>
+<script src="./wiki.js"></script>
+<script>
+{
+  const el = document.getElementById('wiki');
+  if (window.HMW_DATA && window.HollowmereWiki) { el.textContent = ''; window.HollowmereWiki.mount(el, { data: window.HMW_DATA }); }
+  else document.getElementById('load').textContent = 'The wiki could not load. Reloading the page usually fixes this.';
+}
+</script>
+</body>
+</html>

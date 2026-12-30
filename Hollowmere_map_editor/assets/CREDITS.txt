@@ -1,0 +1,5 @@
+Hollowmere town demo - model credits (all CC0 1.0, public domain)
+- Quaternius (quaternius.com): Medieval Village MegaKit (walls, floors, roofs), Ultimate Nature Pack (trees, plants, rocks),
+  Medieval Village Pack (well, market stands, cart, barrels), Animated Men and Women Characters, Monster Pack (skeleton), Knight pack sword.
+- Kay Lousberg / KayKit (kaylousberg.com): Furniture Bits, Restaurant Bits, Medieval Hexagon Pack props, Adventurers axe.
+Ground textures were made for this demo.

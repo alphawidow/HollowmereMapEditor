@@ -1,0 +1,49 @@
+HOLLOWMERE, OFFLINE VERSION 16 (2026-12-28)
+
+START
+1. Right-click the zip, choose Extract All, and pick where the game should live.
+2. Open the Hollowmere folder and double-click "Start Hollowmere".
+   The game opens in a window of its own. No internet is needed.
+   If Windows shows a blue warning, choose More info, then Run anyway.
+   A black window shows for a moment and goes away by itself.
+3. To stop, just close the game's window. Everything else stops by itself a minute later.
+
+FULLSCREEN AND SWITCHING
+- F11 turns fullscreen on and off.
+- Alt+Tab switches between the game and your other windows, like YouTube.
+
+BRING YOUR SAVE FROM THE WEB PAGE
+1. On the web page, open Settings and choose "Save to a file".
+2. In the offline game, open Settings and choose "Load a save file", then pick that file.
+From then on the two games are separate. To go back, do the same the other way.
+
+YOUR SAVE
+- The game saves by itself every few seconds and when you close it.
+- The game's window is Edge without the tabs, and Edge keeps the save, not this folder.
+  If you use more than one Edge profile, play in the same one each time.
+- Clearing Edge's cookies and site data deletes the save, so use "Save to a file" now and then.
+
+UPDATE TO A NEW VERSION
+1. Close the game.
+2. Unzip the new version.
+3. Double-click "Start Hollowmere" in the new folder. Your save is there.
+4. Delete the old folder when you like.
+Coming from version 1 or 2: close their black window too. The new version tells you if you forgot.
+
+IF IT WON'T START
+The black window stays and says why. If you see nothing useful, double-click
+"Start with the window showing" instead: it keeps the window open and lists any problem.
+The game always uses the address http://localhost:8746,
+because your save belongs to that address. It never switches to another one.
+If Windows won't let you run it at all: right-click the zip, choose Properties, tick Unblock,
+press OK, and extract it again.
+
+Nothing is installed, and the game answers only this computer.
+
+WIKI
+Press the book button on the minimap, or right-click an item or monster and choose Wiki.
+Item pages show the prices and hourly trade of your own server.
+For a tab of its own, go to http://localhost:8746/wiki/ in Edge while the game is running.
+That one shows starting prices only.
+
+The fonts are Alegreya Sans, Alegreya SC and Cinzel (SIL Open Font License, in game/fonts).
